@@ -1,0 +1,214 @@
+RAG System - Complete File Listing
+====================================
+
+PROJECT DIRECTORY: c:\Users\conta\Desktop\RAG
+
+CORE MODULES
+============
+1. rag_pipeline.py (240 lines)
+   - Main RAG orchestrator combining all components
+   - Methods: ingest_file(), ingest_directory(), retrieve(), rerank(), query()
+   - Handles full pipeline: load → chunk → embed → store → retrieve → rerank → generate
+
+2. document_loader.py (80 lines)
+   - Loads PDF, TXT, and MD files
+   - Methods: load_pdf(), load_text(), load_file(), load_documents()
+   - Extracts text with metadata tracking
+
+3. chunking.py (120 lines)
+   - Implements text chunking strategies
+   - Methods: chunk_by_size(), chunk_by_sentences(), chunk_with_metadata()
+   - Supports overlapping chunks with boundary detection
+
+4. embedding_manager.py (140 lines)
+   - Embedding generation using Sentence Transformers
+   - Vector database management with ChromaDB
+   - Classes: EmbeddingManager, VectorStore
+   - Methods: embed_text(), embed_texts(), add_documents(), search(), delete_all()
+
+5. reranker.py (180 lines)
+   - Multiple re-ranking algorithms
+   - Methods: bm25_rerank(), ensemble_rerank(), diversity_rerank()
+   - Combines semantic + keyword-based + diversity scoring
+
+6. ollama_client.py (150 lines)
+   - Local Ollama LLM interface
+   - Methods: check_connection(), get_available_models(), generate(), rag_query()
+   - Configurable temperature and sampling parameters
+
+7. app.py (280 lines)
+   - Flask web application
+   - 8 REST API endpoints
+   - Methods: upload, upload_batch, query, status, check_ollama, set_model, clear_db, list_documents
+
+WEB INTERFACE
+=============
+8. templates/index.html (280 lines)
+   - Responsive Bootstrap 5 UI
+   - File upload with drag-and-drop
+   - Query interface with results display
+   - Real-time Ollama status monitoring
+   - Advanced settings panel
+
+9. static/style.css (280 lines)
+   - Professional styling
+   - Dark sidebar with statistics
+   - Responsive design for mobile
+   - Card-based layout
+
+10. static/app.js (380 lines)
+    - Frontend API client
+    - File upload handler
+    - Query processing
+    - Real-time UI updates
+    - Ollama connection monitoring
+
+CONFIGURATION & DOCUMENTATION
+==============================
+11. config.py (200 lines)
+    - Centralized configuration
+    - All tunable parameters
+    - Model settings
+    - Performance settings
+    - Helper functions
+
+12. requirements.txt (15 lines)
+    - All Python dependencies
+    - Version specifications
+    - Easy installation: pip install -r requirements.txt
+
+13. README.md (500+ lines)
+    - Complete documentation
+    - Feature list
+    - Installation instructions
+    - Usage guide
+    - API reference
+    - Troubleshooting
+
+14. QUICKSTART.md (400+ lines)
+    - 5-minute setup guide
+    - Common tasks
+    - Example queries
+    - Performance tips
+    - API usage examples
+
+15. ARCHITECTURE.md (600+ lines)
+    - Technical deep-dive
+    - System overview
+    - Component details
+    - Data flow diagrams
+    - Performance characteristics
+    - Deployment options
+
+16. PROJECT_SUMMARY.md (500+ lines)
+    - Build summary
+    - Feature overview
+    - Architecture overview
+    - File structure
+    - Technology stack
+    - Quick start
+
+SETUP & TESTING
+===============
+17. setup.bat (40 lines)
+    - Windows automated setup
+    - Creates virtual environment
+    - Installs dependencies
+    - Checks Ollama
+
+18. setup.sh (40 lines)
+    - macOS/Linux automated setup
+    - Creates virtual environment
+    - Installs dependencies
+    - Checks Ollama
+
+19. test_rag.py (200 lines)
+    - Component test suite
+    - Tests imports, directories, files, Ollama, components
+    - Run: python test_rag.py
+
+JUPYTER NOTEBOOK
+================
+20. RAG_System_Tutorial.ipynb (multi-cell notebook)
+    - Interactive tutorial
+    - 10+ sections with examples
+    - Demonstrates all components
+    - Sample document processing
+    - Query examples
+
+DATA DIRECTORIES (Auto-created)
+===============================
+21. uploads/ (directory)
+    - Stores uploaded documents
+    - Auto-created on first run
+
+22. chroma_db/ (directory)
+    - Vector database storage
+    - Persistent embeddings
+    - Auto-created on first ingestion
+
+23. templates/ (directory)
+    - Flask templates
+    - Contains index.html
+
+24. static/ (directory)
+    - Frontend assets
+    - Contains style.css and app.js
+
+25. sample_docs/ (directory)
+    - Example documents for testing
+    - Created by tutorial notebook
+
+TOTAL FILES: 25 main components
+================================
+
+STATISTICS:
+- Python code: ~1,800 lines
+- Documentation: ~2,000 lines
+- Frontend code: ~660 lines
+- Configuration: ~200 lines
+- Test code: ~200 lines
+- TOTAL: ~4,860 lines of code and documentation
+
+DEPENDENCIES INSTALLED:
+- Flask 2.3.3
+- Flask-CORS 4.0.0
+- Requests 2.31.0
+- PyMuPDF 1.23.8
+- ChromaDB 0.4.11
+- Sentence Transformers 2.2.2
+- rank-bm25 0.2.2
+- NumPy 1.24.3
+- PyTorch 2.0.1
+- Transformers 4.33.3
+
+KEY FEATURES:
+✓ Document ingestion (PDF, TXT, MD)
+✓ Intelligent text chunking
+✓ Semantic embeddings
+✓ Vector database persistence
+✓ Multiple re-ranking algorithms
+✓ Ollama LLM integration
+✓ REST API with 8 endpoints
+✓ Professional web interface
+✓ Comprehensive documentation
+✓ Automated setup scripts
+✓ Interactive tutorial notebook
+✓ Production-ready code
+✓ Error handling & validation
+✓ Real-time monitoring
+
+QUICK COMMANDS:
+1. Setup: setup.bat or bash setup.sh
+2. Test: python test_rag.py
+3. Run: python app.py
+4. Tutorial: jupyter notebook RAG_System_Tutorial.ipynb
+5. Browser: http://localhost:5000
+
+DEPLOYMENT OPTIONS:
+- Local development (python app.py)
+- Docker containerization
+- Production with Gunicorn + Nginx
+- Cloud deployment (AWS, GCP, Azure)
+
+All files are well-commented, modular, and follow best practices!

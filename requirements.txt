@@ -1,0 +1,13 @@
+flask==2.3.3
+flask-cors==4.0.0
+requests==2.31.0
+python-dotenv==1.0.0
+pypdf==3.17.1
+pymupdf==1.23.8
+chroma-db==0.4.11
+chromadb==0.4.11
+sentence-transformers==2.2.2
+rank-bm25==0.2.2
+torch==2.0.1
+transformers==4.33.3
+numpy==1.24.3
